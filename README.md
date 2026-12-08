@@ -1,40 +1,58 @@
-# 대여 노트 · 응용편 시작 버전
+# 대여 노트
 
-공유 공구 작업실에서 대여 중인 물품을 확인하고 반납하는 Flutter 앱입니다.
-응용편의 첫 실습에 쓰는 가상 자료가 들어 있습니다. 기초편을 읽거나 다른 앱을 먼저 만들 필요가 없습니다.
+『AI Agent와 함께하는 Flutter 앱프로그래밍』 독자용 실습 앱입니다.
+가상의 공구 작업실에서 대여 중인 드릴을 확인하고, 연결이 끊기거나 응답을 받지 못해도 반납을 끝낼 수 있게 앱을 다듬습니다.
 
-## 실행
+| 시작할 때 | 받는 곳 | 확인할 내용 |
+| --- | --- | --- |
+| 응용편을 처음 읽을 때 | [start](../../tree/start) · [시작 ZIP](../../archive/refs/tags/start.zip) | 대여 목록을 열고, 1장 문제가 재현되는 조건을 확인합니다. |
+| 1장 수정과 비교할 때 | [ch01-fixed](../../tree/ch01-fixed) · [수정 전후 비교](../../compare/start...ch01-fixed) | 저장 성공 뒤에만 목록이 바뀌는지 같은 테스트로 확인합니다. |
+| 전체 워크플로우를 확인할 때 | [workflow](../../tree/workflow) | 오프라인 반납, 재실행, 응답 유실, 같은 요청 ID 재시도를 시험합니다. |
 
-Flutter 3.44.7과 Dart 3.12.2를 기준으로 준비했습니다. Flutter SDK에 Dart가 들어 있습니다.
-터미널에서 `pubspec.yaml`이 있는 폴더를 열고 아래 순서로 실행합니다.
+기초편은 읽지 않아도 됩니다. 시작 버전에서 앱을 실행하고 PRD를 작성한 뒤, 독자가 정한 인수 조건을 Agent와 함께 코드와 테스트에 반영합니다. 비교본에는 [PRD](PRD.md), [AGENTS.md](AGENTS.md), [Effective Dart 스킬](.agents/skills/effective-dart/SKILL.md), [설계 원칙 스킬](.agents/skills/design-principles/SKILL.md), [변경 검증 워크플로우](docs/workflows/verify-change.md)가 있습니다.
+
+## 처음 실행하기
+
+Flutter 3.44.7과 Dart 3.12.2를 기준으로 Chrome에서 확인했습니다. Dart는 Flutter SDK에 포함됩니다. Git을 쓰지 않으면 시작 ZIP을 풀고 pubspec.yaml이 있는 폴더에서 `flutter pub get`부터 실행합니다.
 
 ```sh
-flutter --version
+git clone --branch start https://github.com/dimohy/flutter-rental-note.git
+cd flutter-rental-note
+git switch -c my-rental-note
 flutter pub get
 flutter devices
-flutter run -d chrome
+flutter run -d chrome --web-port=7357
 ```
 
-## 1장 실패 재현
-
-1. 앱에서 **실습 데이터 초기화**를 누릅니다. 대여 중인 **드릴** 한 건을 확인합니다. 톱은 이미 반납한 예제입니다.
-2. **상세 보기 → 저장 실패 재현 → 반납** 순서로 누릅니다. 안내 문구를 기록하고 뒤로 가서 드릴이 목록에 남는지 확인합니다.
-3. 시작 버전에서는 저장 전에 목록을 바꾸기 때문에 목록에서 드릴이 사라집니다. 앱을 새로 열면 저장 상태에서 목록을 다시 만들므로 드릴이 돌아옵니다.
-4. `lib/features/loans/loan_list_model.dart`의 `LoanListModel.returnLoan`에서 목록을 바꾸는 줄과 실제 저장을 요청하는 줄을 찾습니다. 파일을 고친 뒤 같은 초기 조건으로 다시 확인합니다.
-
-아래 검사는 시작 버전에서 실패하는 것이 정상입니다. 1장의 인수 조건을 적용하면 통과합니다.
+1. **실습 데이터 초기화**를 눌러 드릴 한 건을 준비합니다.
+2. 드릴의 **상세 보기**에서 **저장 실패 재현**을 켜고 **반납**을 누릅니다.
+3. 실패 안내를 본 뒤 대여 목록으로 돌아옵니다. 시작 버전에서는 저장에 실패했어도 드릴이 사라집니다. 앱을 새로 열면 저장 데이터를 읽어 드릴이 돌아옵니다.
+4. 표에 있는 1장 수정본과 코드 및 테스트 결과를 비교합니다. 같은 주소에서 브라우저를 다시 열면 같은 실습 데이터를 읽습니다.
 
 ```sh
 flutter test --dart-define=VERIFY_CHAPTER_01=true
 ```
 
-저장에 성공하면 드릴이 목록에서 빠지고 앱을 새로 열어도 돌아오지 않아야 합니다.
-브라우저에서 다시 실행할 때는 같은 주소로 접속해야 같은 저장 데이터를 읽습니다. Flutter 실행 명령에 `--web-port=7357`을 붙이면 주소의 포트를 고정할 수 있습니다.
+## 종합 실습
 
-## 앱 없이 실습
+`workflow` 태그를 선택합니다. 변경을 진행하는 브랜치가 있다면 작업을 저장한 뒤 비교본을 확인합니다.
 
-`examples/dart` 폴더에서 `dart run return_trial.dart`와
-`dart run return_trial.dart --fixed`를 실행하면 1장의 실패와 수정을 비교할 수 있습니다.
-6장의 짝 예제는 `offline_list.dart`와 `pending_return.dart`입니다.
-`pending_return.dart`는 기본 실행이 의도한 실패이고, `--fixed`를 붙이면 같은 요청 ID로
-전송한 뒤 완료로 바뀝니다.
+```sh
+git fetch origin --tags
+git switch -c my-workflow workflow
+flutter pub get
+dart run tool/verify_change.dart capstone
+flutter run -d chrome --web-port=7357 -t lib/main_capstone.dart
+```
+
+1. 실습 데이터를 초기화하고 **연결됨**을 끈 뒤 **반납**을 누릅니다. 전송 대기와 요청 ID를 확인합니다.
+2. 같은 주소에서 앱을 다시 엽니다. 전송 대기와 처음의 요청 ID가 남아 있는지 봅니다.
+3. **저장 후 첫 응답 끊기**를 켜고 **다시 보내기**를 누릅니다. 처리 확인 중을 표시하고 가상 서버 반납 기록은 한 건입니다.
+4. 다시 누릅니다. 앞과 같은 ID가 두 번 보이고, 반납 완료와 서버 기록 한 건을 확인합니다.
+
+가상 서버는 앱의 대기 상태와 구분된 저장소에서 동작하는 테스트 대역입니다. 이 실습을 위해 별도의 HTTP 서버를 설치할 필요가 없습니다.
+
+## 짧은 예제
+
+- [Dart 실습](examples/dart) · 1장의 `return_trial.dart`와 6장의 `pending_return.dart`는 기본 실행에서 의도한 오류가 나며 `--fixed`를 붙이면 통과합니다. 5장의 JSON 자료도 이 폴더에 있습니다.
+- [Flutter 상태 예제](examples/flutter/return_status_demo.dart) · `flutter run -d chrome -t examples/flutter/return_status_demo.dart`를 실행하면 버튼 입력으로 화면 문구가 바뀌는 것을 확인할 수 있습니다.

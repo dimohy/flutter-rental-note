@@ -12,3 +12,9 @@
 1장의 재현 검사는 `flutter test --dart-define=VERIFY_CHAPTER_01=true`입니다. 시작 태그에서는 실패한 뒤 목록에 드릴이 없다는 결과가 나옵니다. 수정본에서는 같은 검사에 통과해야 합니다.
 
 15장은 대기 상태를 저장한 뒤 앱을 다시 열고, 저장 후 응답 유실을 재현합니다. 다시 보낸 ID가 같은지, 가상 서버 기록이 한 건인지, 화면에서 완료를 확인한 시점이 맞는지를 함께 살핍니다.
+
+## 자동 검사 실행
+
+`dart run tool/verify_change.dart chapter1`은 수정본에서 형식, 정적 분석, 첫 반납 사례를 검사합니다. `dart run tool/verify_change.dart capstone`은 여기에 요청 ID 재사용, 재실행 뒤 대기 상태 보존, 가상 서버 중복 방지와 화면 상태 전이를 더 확인합니다. 앞 검사가 실패하면 나머지를 실행하지 않고 해당 단계에서 멈춥니다.
+
+15장의 실제 화면은 `flutter run -d chrome --web-port=7357 -t lib/main_capstone.dart`로 확인합니다. 실행 순서는 [저장소 안내](../../README.md#종합-실습)와 같습니다.
