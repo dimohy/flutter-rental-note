@@ -1,0 +1,14 @@
+{
+  "@@locale": "en",
+  "title": "Rental Note",
+  "loans": "Current loans",
+  "drill": "Drill",
+  "detail": "Loan details",
+  "selectLoan": "Choose a loan.",
+  "onLoan": "On loan",
+  "queued": "Waiting to send",
+  "@queued": {"description": "A return is stored locally and waiting to be sent"},
+  "queueReturn": "Queue return",
+  "language": "Switch language",
+  "theme": "Switch theme"
+}

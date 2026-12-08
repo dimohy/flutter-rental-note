@@ -5,9 +5,9 @@
 
 | 시작할 때 | 받는 곳 | 확인할 내용 |
 | --- | --- | --- |
-| 응용편을 처음 읽을 때 | [start](../../tree/start) · [시작 ZIP](../../archive/refs/tags/start.zip) | 대여 목록을 열고, 1장 문제가 재현되는 조건을 확인합니다. |
-| 1장 수정과 비교할 때 | [ch01-fixed](../../tree/ch01-fixed) · [수정 전후 비교](../../compare/start...ch01-fixed) | 저장 성공 뒤에만 목록이 바뀌는지 같은 테스트로 확인합니다. |
-| 전체 워크플로우를 확인할 때 | [workflow](../../tree/workflow) | 오프라인 반납, 재실행, 응답 유실, 같은 요청 ID 재시도를 시험합니다. |
+| 응용편을 처음 읽을 때 | [start](https://github.com/dimohy/flutter-rental-note/tree/start) · [시작 ZIP](https://github.com/dimohy/flutter-rental-note/archive/refs/tags/start.zip) | 대여 목록을 열고, 1장 문제가 재현되는 조건을 확인합니다. |
+| 1장 수정과 비교할 때 | [ch01-fixed](https://github.com/dimohy/flutter-rental-note/tree/ch01-fixed) · [수정 전후 비교](https://github.com/dimohy/flutter-rental-note/compare/start...ch01-fixed) | 저장 성공 뒤에만 목록이 바뀌는지 같은 테스트로 확인합니다. |
+| 전체 워크플로우를 확인할 때 | [workflow](https://github.com/dimohy/flutter-rental-note/tree/workflow) | 오프라인 반납, 재실행, 응답 유실, 같은 요청 ID 재시도를 시험합니다. |
 
 기초편은 읽지 않아도 됩니다. 시작 버전에서 앱을 실행하고 PRD를 작성한 뒤, 독자가 정한 인수 조건을 Agent와 함께 코드와 테스트에 반영합니다. 비교본에는 [PRD](PRD.md), [AGENTS.md](AGENTS.md), [Effective Dart 스킬](.agents/skills/effective-dart/SKILL.md), [설계 원칙 스킬](.agents/skills/design-principles/SKILL.md), [변경 검증 워크플로우](docs/workflows/verify-change.md)가 있습니다.
 
@@ -56,3 +56,17 @@ flutter run -d chrome --web-port=7357 -t lib/main_capstone.dart
 
 - [Dart 실습](examples/dart) · 1장의 `return_trial.dart`와 6장의 `pending_return.dart`는 기본 실행에서 의도한 오류가 나며 `--fixed`를 붙이면 통과합니다. 5장의 JSON 자료도 이 폴더에 있습니다.
 - [Flutter 상태 예제](examples/flutter/return_status_demo.dart) · `flutter run -d chrome -t examples/flutter/return_status_demo.dart`를 실행하면 버튼 입력으로 화면 문구가 바뀌는 것을 확인할 수 있습니다.
+
+## 4장과 12·13장의 예제
+
+[ui-labs](https://github.com/dimohy/flutter-rental-note/tree/ui-labs)에는 너비를 바꾸는 실습과 언어·테마 바꾸기 실습을 위한 같은 화면이 들어 있습니다.
+
+```sh
+flutter pub get
+flutter gen-l10n
+flutter run -d chrome -t lib/main_adaptive.dart
+```
+
+드릴을 선택하고 **반납 요청 저장**을 누릅니다. 창 너비를 650 논리 픽셀 전후로 바꿔 선택과 전송 대기 문구가 남는지 봅니다. 상단의 지구본과 테마 버튼을 눌러 두 언어와 두 테마에서 같은 상태가 표시되는지 확인합니다.
+
+4장은 `examples/dart`에서 `dart search_order.dart --baseline`을 실행하면 늦은 응답이 화면을 바꾸는 문제가 재현됩니다. 인자 없이 실행하면 늦은 성공과 실패 모두에서 드릴이 유지됩니다.
