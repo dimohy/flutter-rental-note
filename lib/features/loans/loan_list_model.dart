@@ -36,12 +36,11 @@ class LoanListModel extends ChangeNotifier {
     if (_isReturning) return;
     _isReturning = true;
     _errorMessage = null;
-    // 1장 시작 코드에는 저장 전에 목록이 바뀌는 문제가 있다.
-    _loans.remove(loan);
     notifyListeners();
 
     try {
       await _repository.saveReturn(loan.id);
+      _loans.remove(loan);
     } on LoanSaveException {
       _errorMessage = '반납을 저장하지 못했습니다. 다시 시도해 주세요.';
     } finally {

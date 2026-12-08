@@ -1,0 +1,6 @@
+include: ../../analysis_options.yaml
+
+# These standalone exercises intentionally show their outputs on the console.
+linter:
+  rules:
+    avoid_print: false
