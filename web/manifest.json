@@ -1,0 +1,15 @@
+{
+  "name": "대여 노트",
+  "short_name": "대여 노트",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#F8FCFA",
+  "theme_color": "#175E51",
+  "description": "Flutter 앱프로그래밍 응용의 대여 노트 실습 앱",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": [
+    {"src": "icons/Icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/Icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
