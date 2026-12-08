@@ -1,0 +1,26 @@
+name: Verify Rental Note
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the book's Flutter SDK
+        run: |
+          git clone --depth 1 --branch 3.44.7 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Prepare dependencies and localization
+        run: |
+          flutter pub get
+          flutter gen-l10n
+      - name: Verify the return workflow
+        run: dart run tool/verify_change.dart capstone
